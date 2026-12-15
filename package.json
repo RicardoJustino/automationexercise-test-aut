@@ -1,13 +1,25 @@
 {
   "name": "automationexercise-test-aut",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
+  "description": "End-to-end and API test automation portfolio using Playwright and TypeScript against Automation Exercise",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "test-automation",
+    "e2e",
+    "api-testing",
+    "qa"
+  ],
+  "author": "Ricardo Justino",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12"
