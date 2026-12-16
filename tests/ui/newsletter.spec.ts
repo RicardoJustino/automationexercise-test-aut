@@ -1,9 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../../pages/HomePage';
+import { test, expect } from '../../fixtures'
 
 test.describe('Home - Newsletter Subscription', () => {
-  test('deve assinar newsletter com sucesso usando e-mail válido', async ({ page }) => {
-    const homePage = new HomePage(page);
+  test('deve assinar newsletter com sucesso usando e-mail válido', async ({ homePage }) => {
     const uniqueEmail = `qa.newsletter.${Date.now()}@example.com`;
 
     await homePage.goto();
@@ -11,9 +9,7 @@ test.describe('Home - Newsletter Subscription', () => {
     await homePage.expectSubscriptionSuccess();
   });
 
-  test('não deve concluir assinatura quando o campo de e-mail estiver vazio', async ({ page }) => {
-    const homePage = new HomePage(page);
-
+  test('não deve concluir assinatura quando o campo de e-mail estiver vazio', async ({ homePage }) => {
     await homePage.goto();
     await homePage.subscribeToNewsletter('');
 
